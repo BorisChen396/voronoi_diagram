@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>report</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="演算法設計與分析-voronoi-diagram">演算法設計與分析 Voronoi
+diagram</h1>
+<p>系級：資工碩一<br />
+姓名：陳柏家<br />
+學號：M153040114</p>
+<h2 id="軟體規格書">軟體規格書</h2>
+<h3 id="程式輸入輸出規格">程式輸入/輸出規格</h3>
+<ol type="1">
+<li>輸入資料集
+<ul>
+<li>第一行點數<code>n</code>，接著n行<code>x y</code>（整數）</li>
+<li><code>#</code>開頭是註解、空行忽略；一個檔案可含多筆資料，讀到0結束。</li>
+</ul></li>
+<li>GUI滑鼠輸入
+<ul>
+<li>點擊畫布新增一個點（座標是畫布座標，整數）。</li>
+</ul></li>
+<li>Voronoi Diagram輸出
+<ul>
+<li>點：<code>P x y</code>。</li>
+<li>邊：<code>E x1 y1 x2 y2</code>。</li>
+<li>輸出資料會依照lexical order排序。</li>
+<li>邊若是超過畫布邊界，會取一超過畫布邊界的線上點作為端點。</li>
+</ul></li>
+<li>GUI畫布輸出
+<ul>
+<li>原點在左上、y向下，畫布 600×600。</li>
+<li>重複點會被去除。</li>
+</ul></li>
+</ol>
+<h3 id="功能與介面規格">功能與介面規格</h3>
+<figure>
+<img src="Screenshot%202026-12-11%20113942.png"
+alt="Screenshot 2026-12-11 113942" />
+<figcaption aria-hidden="true">Screenshot 2026-12-11 113942</figcaption>
+</figure>
+<h4 id="按鈕">按鈕</h4>
+<ol type="1">
+<li>Next step<br />
+依階段執行一步：divide階段會展示如何分割圖上的點；merge階段會先顯示即將merge的左右圖，再顯示合併圖。</li>
+<li>Run all steps<br />
+執行剩下全部步驟。</li>
+<li>Next dataset<br />
+從資料集佇列中取出一筆資料集並重設畫布狀態。</li>
+<li>Load dataset(s)<br />
+讀入檔案中的<code>n</code>筆資料集，放進資料集佇列。</li>
+<li>Save diagram<br />
+<strong>需要先完成merge流程。</strong><br />
+將目前的Voronoi圖存成輸出檔。</li>
+<li>Load diagram<br />
+讀取選取輸出檔中的點，計算Voronoi圖並顯示。</li>
+<li>Clear<br />
+清除畫布與狀態。</li>
+</ol>
+<h4 id="畫布">畫布</h4>
+<ul>
+<li>大小600×600，無法調整大小、縮放或平移。</li>
+<li>原點在左上角，x 向右、y 向下。</li>
+<li>使用滑鼠點擊畫布時，會在Voronoi圖上新增點擊點，並重置divide和merge狀態。</li>
+</ul>
+<h5 id="繪製元素與顏色">繪製元素與顏色</h5>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>顏色／樣式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>點</td>
+<td>實心圓點，右上方標示 <code>(x, y)</code></td>
+<td>顏色依階段而定，見下表</td>
+</tr>
+<tr>
+<td>Voronoi 頂點</td>
+<td>實心圓點，使用與線段相同顏色</td>
+<td>邊的有限端點</td>
+</tr>
+<tr>
+<td>左半Voronoi diagram（點與邊）</td>
+<td>紅色</td>
+<td>merge前</td>
+</tr>
+<tr>
+<td>左半Convex hull</td>
+<td>紅色虛線</td>
+<td>merge前</td>
+</tr>
+<tr>
+<td>右半Voronoi diagram（點與邊）</td>
+<td>綠色</td>
+<td>merge前</td>
+</tr>
+<tr>
+<td>右半Convex hull</td>
+<td>綠色虛線</td>
+<td>merge前</td>
+</tr>
+<tr>
+<td>Hyperplane</td>
+<td>藍色</td>
+<td>merge步驟</td>
+</tr>
+<tr>
+<td>合併後的Convex hull</td>
+<td>深藍虛線</td>
+<td>merge步驟</td>
+</tr>
+<tr>
+<td>將被丟棄的邊</td>
+<td>淺灰色</td>
+<td>merge步驟</td>
+</tr>
+<tr>
+<td>其他不屬於本步驟的點與邊</td>
+<td>灰色／黑色</td>
+<td>全程</td>
+</tr>
+</tbody>
+</table>
+<h5 id="各階段的畫面">各階段的畫面</h5>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>階段</th>
+<th>畫布顯示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>載入資料或新增點後</td>
+<td>顯示所有點，尚未切分</td>
+</tr>
+<tr>
+<td>2</td>
+<td>divide</td>
+<td>目前被切分的那一群點，左半與右半用不同顏色，其餘點為灰色</td>
+</tr>
+<tr>
+<td>3</td>
+<td>merge前</td>
+<td>左半 diagram 紅色、右半 diagram 綠色，並畫出左右兩個 convex
+hull</td>
+</tr>
+<tr>
+<td>4</td>
+<td>merge步驟</td>
+<td>疊上hyperplane（藍色）與新的convex hull，被丟棄的邊以灰色標示</td>
+</tr>
+<tr>
+<td>5</td>
+<td>merge後</td>
+<td>合併後的 diagram</td>
+</tr>
+<tr>
+<td>6</td>
+<td>全部完成</td>
+<td>最終的 Voronoi diagram</td>
+</tr>
+</tbody>
+</table>
+<h3 id="測試規劃書">測試規劃書</h3>
+<ul>
+<li>教授課程網站上提供的測試資料文字檔（含註解與不含註解）。</li>
+<li>教授課程網站上提供的輸出文字檔案。</li>
+<li>手動隨意點擊畫布。</li>
+<li>腳本隨機產生固定數量的不重複點。</li>
+</ul>
+<h2 id="軟體說明">軟體說明</h2>
+<ul>
+<li>需先安裝Python（建議使用3.14.6）。</li>
+<li>執行<code>run.bat</code>，或是在專案目錄執行<code>python -m voronoi_app</code>。</li>
+<li>Save diagram前須先完成合併，否則會跳出提示。</li>
+<li>點擊畫布會重置 divide 與 merge 狀態。</li>
+<li>點數越多越慢（用精確的 Fraction 運算），可能會顯示沒有回應。</li>
+</ul>
+<h2 id="程式設計">程式設計</h2>
+<ul>
+<li>資料結構
+<ul>
+<li>Vector<br />
+用於儲存和計算向量相關資料，包含內外積、放大縮小等常用的向量計算函數。</li>
+<li>Point<br />
+用於儲存點資料，以及定義一些和<code>Vector</code>相關的運算（如<code>Point</code>+<code>Vector</code>會回傳移動後的新點）。</li>
+<li>SitePoint<br />
+繼承<code>SitePoint</code>，但額外紀錄和周遭<code>Edge</code>的連結。</li>
+<li>Edge<br />
+儲存錨點、斜率、線段有效範圍（基於錨點）和用以建立此<code>Edge</code>的<code>SitePoint</code>，並包含如找交點、切割邊、移除邊等函數。</li>
+<li>Segment<br />
+用於將切除的線段顯示在畫布上。</li>
+<li>VoronoiNode<br />
+用於展示divide和merge過程，預期的使用方式是一個樹狀結構，每個節點包含點群、左右子節點、父節點和Voronoi圖。</li>
+<li>Diagram<br />
+此專案的主軸，包含建立Convex
+Hull、合併Voronoi圖和根據原始點資料產生<code>VoronoiNode</code>樹狀結構的函數。</li>
+</ul></li>
+<li>重要函數
+<ul>
+<li>Convex hull
+<ol type="1">
+<li>先檢查特殊狀況：點數&lt;3、全部點共線：直接回傳所有點中最小和最大的兩點。</li>
+<li>從圖上找一條射線<span
+class="math inline"><em>r</em><sub>1</sub></span>，令<span
+class="math inline"><em>r</em> = <em>r</em><sub>1</sub></span>。</li>
+<li>令<span class="math inline"><em>s</em></span>為<span
+class="math inline"><em>r</em></span>的左點，記錄<span
+class="math inline"><em>s</em></span>到結果。</li>
+<li>遍歷<span
+class="math inline"><em>s</em></span>周圍的邊，選取一條射線<span
+class="math inline"><em>r</em><sup>′</sup></span>（略過目前的射線）。</li>
+<li>如果<span class="math inline"><em>r</em><sup>′</sup></span>是<span
+class="math inline"><em>r</em><sub>1</sub></span>就結束，否則令<span
+class="math inline"><em>r</em> = <em>r</em><sup>′</sup></span>並回到第3步。</li>
+</ol></li>
+<li>Merge
+<ul>
+<li>取得左右兩個凸包。</li>
+<li>找上切線與下切線。</li>
+<li>製作Hyperplane
+<ul>
+<li>從上切線開始，取目前一對site的中垂線</li>
+<li>找下一個會被穿過的邊</li>
+<li>剪掉被穿過邊落在錯誤一側的那段</li>
+<li>記下鏈上新的一段</li>
+<li>換成下一對 site</li>
+<li>重複執行直到走到下切線</li>
+</ul></li>
+<li>清掉整條邊都在錯誤一側的邊。</li>
+</ul></li>
+<li>Divide
+<ul>
+<li>先對輸入資料依(x, y)排序並去重。</li>
+<li>用<code>mid = (lo + hi) // 2</code>遞迴對半切，直到單點。</li>
+</ul></li>
+</ul></li>
+</ul>
+<h2 id="軟體測試與實驗結果">軟體測試與實驗結果</h2>
+<h3 id="測試環境">測試環境</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>型號、版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU型號</td>
+<td>Intel Core i5-12400</td>
+</tr>
+<tr>
+<td>記憶體</td>
+<td>32 GB DDR4</td>
+</tr>
+<tr>
+<td>作業系統</td>
+<td>Microsoft Windows 11 25H2</td>
+</tr>
+<tr>
+<td>直譯器版本</td>
+<td>Python 3.14.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="測試數據">測試數據</h3>
+<p>以下測資使用Python腳本隨機產生，且皆可正常計算並輸出圖形。</p>
+<table>
+<thead>
+<tr>
+<th>測資點數</th>
+<th>花費秒數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>300</td>
+<td>1.11</td>
+</tr>
+<tr>
+<td>400</td>
+<td>1.74</td>
+</tr>
+<tr>
+<td>500</td>
+<td>2.36</td>
+</tr>
+<tr>
+<td>600</td>
+<td>3.13</td>
+</tr>
+<tr>
+<td>700</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>800</td>
+<td>4.95</td>
+</tr>
+<tr>
+<td>900</td>
+<td>5.84</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>6.84</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai工具使用方式">AI工具使用方式</h2>
+<p>此專案有使用Claude
+AI進行一部份介面設計與除錯。除錯的部分原先會讓AI指出程式有誤的地方，但發現這樣耗費太多的token，AI需要想很久且額度很快就會使用完畢。因此後來我調整為僅詢問可能的原因，我再自己到程式碼中去找問題所在。每次詢問完AI，我會盡量理解為甚麼AI要這麼改，除了可以學習外，也可以避免AI因會錯程式語意或幻覺而誤判。</p>
+<p>以下是其中一段對話的截圖：</p>
+<figure>
+<img src="Screen%20Shot%202026-12-13%20at%2003.11.12.png"
+alt="Screen Shot 2026-12-13 at 03.11.12.png" />
+<figcaption aria-hidden="true">Screen Shot 2026-12-13 at
+03.11.12.png</figcaption>
+</figure>
+<h2 id="結論與心得">結論與心得</h2>
+<p>我認為這個專案的困難點在於處理退化狀況和演算法的一些細節；換句話說，在實作Voronoi
+Diagram演算法時，需要考量的細節很多，包括輸入點共線或共圓，浮點運算的誤差，甚至是判斷角度時應該使用嚴格大於還是大於等於都會影響到演算法的正確性，而Voronoi
+Diagram又是那種只要錯一個地方就很容易全部壞掉的演算法，因此極大地增加了Debug的難度。不過好在作業允許使用AI輔助，讓除錯不致於窒礙難行。使用AI來輔助撰寫程式時，我反而更認為開發者需要更主動了解AI生成的程式碼，否則AI可能會生成出非預期的功能，或者因為和開發者的邏輯不同而導致程式碼難以閱讀，使得後續要增加或刪除功能的難度上升。</p>
+<p>此外，我覺得我的專案仍有一些待改進之處：首先就是處理時間仍偏久，我分析之後認為主要是Edge的刪除，由於目前都是使用Python的list，會導致刪除的耗時較久；另外還有刪除多餘邊的部分需要掃描所有邊、介面過於陽春而不夠直覺等等，都是仍有待改進之處。</p>
+<h2 id="附錄">附錄</h2>
+<ul>
+<li>程式原始碼合併檔、測試輸入檔、測試輸出檔均存放於我的GitHub倉庫：<br />
+<a href="https://github.com/BorisChen396/voronoi_diagram">GitHub
+連結</a></li>
+</ul>
+</body>
+</html>
